@@ -28,7 +28,7 @@ Add Raconte from the connector or app directory, or add `https://api.raconte.ai/
 
 ### Codex and other OpenAI plugin hosts
 
-The package also carries `.codex-plugin/plugin.json`, the OpenAI plugin manifest, beside the Claude one. Both read the same `skills/`. Claude reads the server from `.mcp.json`, OpenAI from `.codex-plugin/mcp.json`, which adds its OAuth block.
+The package also carries `.codex-plugin/plugin.json`, the OpenAI plugin manifest, beside the Claude one. Both read the same `skills/` and `.mcp.json`. OpenAI discovers OAuth from the server's `401`, through its protected resource metadata.
 
 ## Authentication
 
@@ -47,8 +47,7 @@ claude mcp add --transport http raconte-key https://api.raconte.ai/api/mcp \
 .claude-plugin/plugin.json       Claude Code plugin manifest
 .claude-plugin/marketplace.json  makes this repository a Claude Code marketplace
 .codex-plugin/plugin.json        OpenAI plugin manifest (listing, review cases, publication)
-.mcp.json                        the remote MCP server, for Claude
-.codex-plugin/mcp.json           the remote MCP server, with OpenAI's OAuth block
+.mcp.json                        the remote MCP server
 skills/                          the two skills
 assets/                          icon and logo images for the OpenAI listing
 ```
