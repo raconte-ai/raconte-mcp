@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "raconte": {
+      "type": "streamable-http",
+      "url": "https://api.raconte.ai/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.raconte.ai/api/auth/oauth2/authorize",
+            "tokenUrl": "https://api.raconte.ai/api/auth/oauth2/token",
+            "registrationUrl": "https://api.raconte.ai/api/auth/oauth2/register",
+            "resource": "https://api.raconte.ai/api/mcp",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -8,7 +8,6 @@ This plugin connects an AI assistant to Raconte:
 - **Skills**
   - `customer-interviews`: turn a research question into a ready-to-send interview series.
   - `interview-synthesis`: synthesize the transcripts of an interview into themes, quotes and recommendations.
-  - `raconte-cli`: drive Raconte from a terminal or a script with `@raconte/cli`.
 
 Documentation: [MCP server reference](https://raconte.ai/en/docs/mcp) · [Setup guide](https://raconte.ai/en/guides/mcp-setup) · [Privacy](https://raconte.ai/en/privacy) · [Terms](https://raconte.ai/en/terms) · [Support](https://raconte.ai/en/contact)
 
@@ -29,7 +28,7 @@ Add Raconte from the connector or app directory, or add `https://api.raconte.ai/
 
 ### Codex and other OpenAI plugin hosts
 
-The package also carries `.codex-plugin/plugin.json`, the OpenAI plugin manifest, beside the Claude one. Both read the same `skills/` and `.mcp.json`.
+The package also carries `.codex-plugin/plugin.json`, the OpenAI plugin manifest, beside the Claude one. Both read the same `skills/`. Claude reads the server from `.mcp.json`, OpenAI from `.codex-plugin/mcp.json`, which adds its OAuth block.
 
 ## Authentication
 
@@ -39,7 +38,7 @@ Organization API keys still work, for scripts and clients without OAuth. The plu
 
 ```bash
 claude mcp add --transport http raconte-key https://api.raconte.ai/api/mcp \
-  --header "Authorization: Bearer $RACONTE_API_KEY"
+  --header "Authorization: Bearer YOUR_API_KEY"
 ```
 
 ## Layout
@@ -48,12 +47,13 @@ claude mcp add --transport http raconte-key https://api.raconte.ai/api/mcp \
 .claude-plugin/plugin.json       Claude Code plugin manifest
 .claude-plugin/marketplace.json  makes this repository a Claude Code marketplace
 .codex-plugin/plugin.json        OpenAI plugin manifest (listing, review cases, publication)
-.mcp.json                        the remote MCP server, with OpenAI's OAuth block
-skills/                          the three skills
-assets/                          icon (192 px) and logo (512 px)
+.mcp.json                        the remote MCP server, for Claude
+.codex-plugin/mcp.json           the remote MCP server, with OpenAI's OAuth block
+skills/                          the two skills
+assets/                          icon and logo images for the OpenAI listing
 ```
 
-`skills/raconte-cli/SKILL.md` is a copy of `packages/cli/SKILL.md` in the Raconte monorepo (also served at https://raconte.ai/skill.md). Refresh it from there before each release.
+To drive Raconte from a terminal or a script, use the CLI and its skill, served at https://raconte.ai/skill.md.
 
 Check the package with `claude plugin validate .` before publishing.
 
@@ -78,7 +78,7 @@ Everything the two directories ask for, filled in. Secrets and the reviewer acco
 | Terms of service | https://raconte.ai/en/terms |
 | Support | https://raconte.ai/en/contact (contact@raconte.ai) |
 | Developer / company | Raconte (raconte.ai) |
-| Icon | `assets/logo.png` (512×512 PNG), `assets/icon.png` (192×192) |
+| Icon | 512×512 PNG logo and 192×192 PNG icon, in the repository |
 | Authentication | OAuth 2.1, always required. Discovery from the `401` of the endpoint (`WWW-Authenticate` names `/.well-known/oauth-protected-resource/api/mcp`), authorization server `https://api.raconte.ai/api/auth`. DCR and CIMD, PKCE S256, refresh tokens, RFC 9207 `iss`. |
 | Redirect URIs | Any registered by the client. Claude: `https://claude.ai/api/mcp/auth_callback`, loopback for Claude Code. ChatGPT: `https://chatgpt.com/connector_platform_oauth_redirect`. No allowlist to maintain. |
 | Data access | Read and write: interviews, invitations, transcripts of the organization the user picks. First-party API. Invitations send emails to the addresses the user gives. |

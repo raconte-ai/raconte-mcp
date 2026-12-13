@@ -10,9 +10,15 @@
   "homepage": "https://raconte.ai/en/docs/mcp",
   "repository": "https://github.com/raconte-ai/raconte-mcp",
   "license": "MIT",
-  "keywords": ["interviews", "user-research", "customer-discovery", "voice", "feedback"],
+  "keywords": [
+    "interviews",
+    "user-research",
+    "customer-discovery",
+    "voice",
+    "feedback"
+  ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
+  "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
     "displayName": "Raconte",
     "shortDescription": "AI voice interviews",
