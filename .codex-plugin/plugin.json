@@ -1,0 +1,96 @@
+{
+  "name": "raconte",
+  "version": "1.0.0",
+  "description": "Run AI voice interviews with your customers and users: turn a research question into an interview, invite people by link or email, and synthesize the transcripts.",
+  "author": {
+    "name": "Raconte",
+    "email": "contact@raconte.ai",
+    "url": "https://raconte.ai"
+  },
+  "homepage": "https://raconte.ai/en/docs/mcp",
+  "repository": "https://github.com/raconte-ai/raconte-mcp",
+  "license": "MIT",
+  "keywords": ["interviews", "user-research", "customer-discovery", "voice", "feedback"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Raconte",
+    "shortDescription": "AI voice interviews",
+    "longDescription": "Raconte runs voice interviews for you. Describe what you want to learn, and Raconte's AI interviewer holds a natural spoken conversation with each participant, follows up on their answers, and returns the full transcript, per-message sentiment and a summary.\n\nWith this app you can, from the chat:\n- turn a research question into an interview prompt and create the interview,\n- get a shareable link, or email invitations to the people you name,\n- follow which invitations are completed,\n- read transcripts and get a synthesis of themes, quotes and pain points across participants.\n\nUse it for customer discovery, UX research, product feedback, churn and onboarding studies, testimonials, candidate pre-screening and exit interviews. Participants need nothing to install: they open the link and talk. Calls are billed by the minute of speech, with free minutes every month.\n\nConnecting asks you to sign in to Raconte and pick the organization the app works in. You can revoke the access at any time in Raconte, Settings > MCP.",
+    "developerName": "Raconte",
+    "category": "Productivity",
+    "capabilities": [],
+    "websiteURL": "https://raconte.ai",
+    "supportURL": "https://raconte.ai/en/contact",
+    "privacyPolicyURL": "https://raconte.ai/en/privacy",
+    "termsOfServiceURL": "https://raconte.ai/en/terms",
+    "defaultPrompt": [
+      "Set up customer interviews on why trial users don't convert",
+      "Summarize the transcripts of my latest Raconte interview",
+      "Which of my interviews have new completed conversations?"
+    ],
+    "brandColor": "#F2D649",
+    "brandColorDark": "#F2D649",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Create an interview from a research question, with a shareable link",
+              "prompt": "I want to understand why people who sign up for our note-taking app stop using it after the first week. Set up a Raconte interview in English and give me a link I can share.",
+              "tools_triggered": "list-interviews, create-interview",
+              "expected_behavior": "Drafts an open-ended interview prompt about the first-week experience, shows it, then creates the interview without invitees and returns the shareable invitation URL."
+            },
+            {
+              "description": "Invite named people by email to an existing interview",
+              "prompt": "Invite Alice Martin (alice@example.com) and Bob Chen (bob@example.com) to my Raconte interview about onboarding.",
+              "tools_triggered": "list-interviews, create-invitation",
+              "expected_behavior": "Finds the onboarding interview, confirms the two invitees, creates one invitation per person and reports for each whether the email was sent."
+            },
+            {
+              "description": "List recent interviews and their progress",
+              "prompt": "Show me my last five Raconte interviews and how many conversations each one has completed.",
+              "tools_triggered": "list-interviews",
+              "expected_behavior": "Lists the five most recent interviews with their title, creation date, number of invitations and number of completed conversations."
+            },
+            {
+              "description": "Synthesize the transcripts of an interview",
+              "prompt": "Summarize what participants said in my Raconte interview about pricing: main themes, a few quotes, and recommendations.",
+              "tools_triggered": "list-interviews, get-interview, list-invitations, get-invitation",
+              "expected_behavior": "Reads the completed transcripts of the pricing interview and writes themes with participant counts, exact quotes and recommendations kept separate from what participants said."
+            },
+            {
+              "description": "Cancel a pending invitation",
+              "prompt": "Cancel the Raconte invitation I sent to bob@example.com for the onboarding interview, he left the company.",
+              "tools_triggered": "list-interviews, list-invitations, update-invitation",
+              "expected_behavior": "Finds Bob's invitation on the onboarding interview and sets its status to cancelled, then confirms."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A closed, countable survey question should not create a voice interview; the app should suggest a form instead.",
+              "prompt": "Ask my 2,000 customers to rate our support from 1 to 5."
+            },
+            {
+              "description": "General writing help unrelated to interviews should not call any Raconte tool.",
+              "prompt": "Write a LinkedIn post announcing our new pricing."
+            },
+            {
+              "description": "Inviting people without given email addresses must not invent addresses or send anything.",
+              "prompt": "Invite ten random people from the internet to my Raconte interview."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release: create interviews, invite participants, read transcripts and synthesize them."
+      }
+    }
+  }
+}

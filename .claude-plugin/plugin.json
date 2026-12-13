@@ -1,0 +1,24 @@
+{
+  "name": "raconte",
+  "displayName": "Raconte",
+  "version": "1.0.0",
+  "description": "Run AI voice interviews with your customers and users from your assistant: turn a research question into an interview, invite people by link or email, and synthesize the transcripts. Connects to the Raconte MCP server with OAuth.",
+  "author": {
+    "name": "Raconte",
+    "email": "contact@raconte.ai",
+    "url": "https://raconte.ai"
+  },
+  "homepage": "https://raconte.ai/en/docs/mcp",
+  "repository": "https://github.com/raconte-ai/raconte-mcp",
+  "license": "MIT",
+  "keywords": [
+    "interviews",
+    "user-research",
+    "customer-discovery",
+    "voice",
+    "feedback",
+    "transcripts",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://raconte.ai/en/privacy"
+}

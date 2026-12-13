@@ -1,0 +1,15 @@
+{
+  "name": "raconte",
+  "description": "The Raconte plugin: AI voice interviews over MCP, with skills to launch customer interviews and synthesize transcripts.",
+  "owner": {
+    "name": "Raconte",
+    "email": "contact@raconte.ai"
+  },
+  "plugins": [
+    {
+      "name": "raconte",
+      "source": "./",
+      "description": "AI voice interviews over MCP: launch customer interviews from a research question and synthesize the transcripts."
+    }
+  ]
+}
